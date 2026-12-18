@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoDrive Pro — Интернет-магазин автотоваров</title>
+  <style>
+    :root {
+      --bg: #0c0e12; --surface: #111318; --card: #151821; --border: #2a2f3d;
+      --accent: #f97316; --accent-hover: #ea580c; --text: #f3f4f6; --muted: #9ca3af;
+      --ok: #22c55e; --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    header {
+      position: sticky; top: 0; z-index: 30; background: rgba(17,19,24,0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; font-size: 18px; }
+    .brand-badge { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 900; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-link { color: var(--muted); text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; transition: 0.2s; }
+    .nav-link:hover, .nav-link.active { color: #fff; background: #1c202b; }
+    .nav-link.active { color: var(--accent); }
+    .nav-actions { display: flex; gap: 8px; align-items: center; }
+    .btn {
+      border: 1px solid var(--border); background: #1c202b; color: var(--text);
+      padding: 9px 14px; border-radius: 9px; cursor: pointer; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-danger { background: rgba(239,68,68,0.15); border-color: var(--danger); color: #fca5a5; }
+    .container { max-width: 1200px; width: 100%; margin: 0 auto; padding: 24px; flex: 1; }
+    .hero {
+      background: linear-gradient(135deg, #171b26 0%, #12141b 100%);
+      border: 1px solid var(--border); border-radius: 18px; padding: 28px; margin-bottom: 24px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center;
+    }
+    .hero img { width: 100%; border-radius: 14px; border: 1px solid var(--border); display: block; }
+    .hero h1 { font-size: 34px; line-height: 1.2; margin-bottom: 12px; }
+    .hero p { color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+    .stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; min-width: 110px; }
+    .stat strong { display: block; font-size: 20px; color: var(--accent); }
+    .stat span { font-size: 12px; color: var(--muted); }
+    .section-title { font-size: 24px; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card-img { width: 100%; height: 175px; object-fit: cover; background: #1b1f2b; cursor: pointer; display: block; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .tag { font-size: 11px; color: var(--accent); text-transform: uppercase; font-weight: 700; letter-spacing: 0.4px; }
+    .title { font-size: 16px; font-weight: 700; cursor: pointer; }
+    .desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+    .meta { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 8px; }
+    .price { font-size: 18px; font-weight: 800; }
+    .stock { font-size: 12px; color: var(--muted); }
+    .card-actions { display: flex; gap: 8px; padding: 0 14px 14px; }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .cats { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .cat-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    input, select, textarea {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 12px; border-radius: 9px; font-size: 14px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
+    .info-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .info-card h3 { color: var(--accent); margin-bottom: 8px; }
+    .info-card p { color: var(--muted); line-height: 1.6; font-size: 14px; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+    .split img { width: 100%; border-radius: 14px; border: 1px solid var(--border); }
+    footer {
+      border-top: 1px solid var(--border); background: var(--surface); padding: 20px 24px;
+      margin-top: 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 13px;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+    .drawer-backdrop, .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 50; display: none; align-items: center; justify-content: center;
+    }
+    .drawer-backdrop.open, .modal-backdrop.open { display: flex; }
+    .drawer-backdrop.open { justify-content: flex-end; }
+    .drawer { width: min(420px, 100vw); height: 100%; background: var(--surface); border-left: 1px solid var(--border); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .drawer-items { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+    .cart-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .modal { width: min(520px, 95vw); background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; max-height: 90vh; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; }
+    th { background: #1a1e29; color: var(--muted); }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 100; background: #181c26;
+      border: 1px solid var(--accent); color: var(--text); padding: 12px 16px; border-radius: 10px; display: none;
+    }
+    .toast.show { display: block; }
+    .error-page {
+      min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; padding: 40px 20px;
+    }
+    .error-page img { width: min(440px, 90vw); border-radius: 16px; }
+    @media (max-width: 820px) {
+      .hero, .split { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#/"><div class="brand-badge">A</div><span>AutoDrive Pro</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a class="nav-link" href="#/" data-route="#/">Главная</a>
+      <a class="nav-link" href="#/catalog" data-route="#/catalog">Каталог</a>
+      <a class="nav-link" href="#/about" data-route="#/about">О компании</a>
+      <a class="nav-link" href="#/delivery" data-route="#/delivery">Доставка</a>
+      <a class="nav-link" href="#/contacts" data-route="#/contacts">Контакты</a>
+      <a class="nav-link" href="#/admin" data-route="#/admin">Админ</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn" id="btnFavFilter">♡ <span id="favCount">0</span></button>
+      <button class="btn btn-accent" id="btnOpenCart">Корзина (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="container" id="app"></main>
+
+  <footer>
+    <div>© 2026 AutoDrive Pro — Интернет-магазин автотоваров</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="#/catalog">Каталог</a>
+      <a href="#/delivery">Доставка</a>
+      <a href="#/contacts">Контакты</a>
+      <a href="#/unknown-page" style="color:var(--accent);">Тест 404 →</a>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="cartBackdrop">
+    <aside class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2>Корзина</h2>
+        <button class="btn" id="btnCloseCart">✕</button>
+      </div>
+      <div class="drawer-items" id="cartItems"></div>
+      <div style="display:flex;gap:8px;">
+        <input id="promoInput" placeholder="Промокод (AUTO10)" style="flex:1;" />
+        <button class="btn" id="btnApplyPromo">Применить</button>
+      </div>
+      <div id="promoMsg" style="font-size:12px;color:var(--ok);"></div>
+      <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:700;">
+        <span>Итого:</span><span id="cartTotal">0 ₽</span>
+      </div>
+      <button class="btn btn-accent" id="btnCheckout">Оформить заказ</button>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modalBox"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: "Синтетическое масло 5W-40", category: "Масла и химия", price: 3200, stock: 18, tag: "Хит", image: "img/oil.svg", desc: "Всесезонное моторное масло 4 л для бензиновых и дизельных двигателей." },
+      { id: 2, name: "Тормозные колодки Brembo", category: "Запчасти", price: 4800, stock: 9, tag: "Проверено", image: "img/brakes.svg", desc: "Керамический состав с минимальным уровнем пыли и стабильным торможением." },
+      { id: 3, name: "Литой диск R17 Sport", category: "Шины и диски", price: 9500, stock: 12, tag: "Новинка", image: "img/rim.svg", desc: "Лёгкий графитовый диск 5×114.3 для динамичной езды." },
+      { id: 4, name: "Видеорегистратор AutoDrive 4K", category: "Аксессуары", price: 6900, stock: 7, tag: "4K GPS", image: "img/dashcam.svg", desc: "Съёмка в 4K, угол обзора 170°, Wi-Fi и ночной режим." },
+      { id: 5, name: "Аккумулятор AGM 70 Ah", category: "Запчасти", price: 11200, stock: 5, tag: "Start-Stop", image: "img/battery.svg", desc: "Усиленный пусковой ток 760 А для авто с системой Start-Stop." },
+      { id: 6, name: "Зимняя шина 225/55 R17", category: "Шины и диски", price: 7800, stock: 16, tag: "Зима", image: "img/tire.svg", desc: "Направленный протектор для уверенного сцепления на снегу и льду." },
+      { id: 7, name: "Набор автокосметики для салона", category: "Масла и химия", price: 1950, stock: 24, tag: "Уход", image: "img/cosmetics.svg", desc: "Очиститель пластика, кондиционер кожи и микрофибра." },
+      { id: 8, name: "Держатель смартфона Qi 15 Вт", category: "Аксессуары", price: 2400, stock: 14, tag: "Qi 15W", image: "img/holder.svg", desc: "Надёжная фиксация и быстрая беспроводная зарядка в пути." }
+    ];
+
+    const store = {
+      get(k, fallback) { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; } },
+      set(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    };
+
+    let products = store.get("ad_pro_v2_products", DEFAULT_PRODUCTS);
+    let cart = store.get("ad_pro_v2_cart", []);
+    let orders = store.get("ad_pro_v2_orders", []);
+    let favs = store.get("ad_pro_v2_favs", []);
+    let isAdmin = store.get("ad_pro_v2_admin", false);
+    let promoApplied = false;
+    let state = { q: "", category: "Все", sort: "default", onlyFav: false, adminTab: "products" };
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function saveAll() {
+      store.set("ad_pro_v2_products", products);
+      store.set("ad_pro_v2_cart", cart);
+      store.set("ad_pro_v2_orders", orders);
+      store.set("ad_pro_v2_favs", favs);
+      store.set("ad_pro_v2_admin", isAdmin);
+    }
+
+    function updateCounters() {
+      document.getElementById("favCount").textContent = favs.length;
+      document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    function productCard(p) {
+      return `
+        <article class="card">
+          <img class="card-img" src="${p.image}" alt="${p.name}" data-open="${p.id}" />
+          <div class="card-body">
+            <div class="tag">${p.tag || p.category}</div>
+            <div class="title" data-open="${p.id}">${p.name}</div>
+            <div class="desc">${p.desc}</div>
+            <div class="meta">
+              <span class="price">${p.price.toLocaleString("ru-RU")} ₽</span>
+              <span class="stock">Остаток: ${p.stock}</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-accent" style="flex:1;" data-add="${p.id}" ${p.stock<=0?"disabled":""}>${p.stock<=0?"Нет в наличии":"В корзину"}</button>
+            <button class="btn" data-fav="${p.id}">${favs.includes(p.id)?"♥":"♡"}</button>
+          </div>
+        </article>`;
+    }
+
+    function bindProductEvents() {
+      document.querySelectorAll("[data-add]").forEach(b => b.onclick = () => addToCart(Number(b.dataset.add)));
+      document.querySelectorAll("[data-fav]").forEach(b => b.onclick = () => toggleFav(Number(b.dataset.fav)));
+      document.querySelectorAll("[data-open]").forEach(el => el.onclick = () => openProductModal(Number(el.dataset.open)));
+    }
+
+    function renderHome() {
+      const revenue = orders.reduce((s, o) => s + o.total, 0);
+      document.getElementById("app").innerHTML = `
+        <section class="hero">
+          <div>
+            <h1>Надёжные автотовары с быстрой доставкой</h1>
+            <p>Оригинальные масла, тормозные системы, диски, шины и аксессуары. Используйте промокод <b>AUTO10</b> для скидки 10% на первый заказ.</p>
+            <div class="stats">
+              <div class="stat"><strong>${products.length}</strong><span>Товаров</span></div>
+              <div class="stat"><strong>${orders.length}</strong><span>Заказов</span></div>
+              <div class="stat"><strong>${revenue.toLocaleString("ru-RU")} ₽</strong><span>Оборот</span></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a class="btn btn-accent" href="#/catalog">Перейти в каталог</a>
+              <a class="btn" href="#/about">О компании</a>
+            </div>
+          </div>
+          <img src="img/hero.svg" alt="AutoDrive Pro" />
+        </section>
+        <h2 class="section-title">Популярные товары</h2>
+        <div class="grid">${products.slice(0, 4).map(productCard).join("")}</div>
+      `;
+      bindProductEvents();
+    }
+
+    function renderCatalog() {
+      const cats = ["Все", ...new Set(products.map(p => p.category))];
+      const filtered = products
+        .filter(p => state.category === "Все" || p.category === state.category)
+        .filter(p => !state.onlyFav || favs.includes(p.id))
+        .filter(p => !state.q || (p.name + " " + p.desc).toLowerCase().includes(state.q.toLowerCase()))
+        .sort((a, b) => state.sort === "priceAsc" ? a.price - b.price : state.sort === "priceDesc" ? b.price - a.price : state.sort === "name" ? a.name.localeCompare(b.name, "ru") : 0);
+
+      document.getElementById("app").innerHTML = `
+        <h1 class="section-title">Каталог товаров</h1>
+        <div class="toolbar">
+          <input id="searchInput" placeholder="Поиск по каталогу..." value="${state.q}" style="flex:1;min-width:220px;" />
+          <select id="sortSelect">
+            <option value="default" ${state.sort==="default"?"selected":""}>По умолчанию</option>
+            <option value="priceAsc" ${state.sort==="priceAsc"?"selected":""}>Сначала дешевле</option>
+            <option value="priceDesc" ${state.sort==="priceDesc"?"selected":""}>Сначала дороже</option>
+            <option value="name" ${state.sort==="name"?"selected":""}>По названию</option>
+          </select>
+          <button class="btn" id="btnReset">Сбросить</button>
+        </div>
+        <div class="cats">
+          ${cats.map(c => `<button class="btn cat-btn ${state.category===c?"active":""}" data-cat="${c}">${c}</button>`).join("")}
+        </div>
+        <div class="grid">${filtered.map(productCard).join("") || `<p style="color:var(--muted);">Товары не найдены.</p>`}</div>
+      `;
+      document.getElementById("searchInput").oninput = e => { state.q = e.target.value; renderCatalog(); };
+      document.getElementById("sortSelect").onchange = e => { state.sort = e.target.value; renderCatalog(); };
+      document.getElementById("btnReset").onclick = () => { state = { q:"", category:"Все", sort:"default", onlyFav:false, adminTab:"products" }; renderCatalog(); };
+      document.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { state.category = b.dataset.cat; renderCatalog(); });
+      bindProductEvents();
+    }
+
+    function renderAbout() {
+      document.getElementById("app").innerHTML = `
+        <h1 class="section-title">О компании AutoDrive Pro</h1>
+        <div class="split">
+          <div>
+            <p style="color:var(--muted);line-height:1.7;margin-bottom:14px;">С 2018 года мы поставляем сертифицированные автозапчасти, масла и аксессуары напрямую от проверенных дистрибьюторов. Каждая позиция проходит проверку качества перед отправкой клиенту.</p>
+            <div class="info-grid">
+              <div class="info-card"><h3>100% оригинал</h3><p>Работаем только с официальными поставщиками и даём гарантию на каждый товар.</p></div>
+              <div class="info-card"><h3>Свой склад</h3><p>Большинство популярных позиций всегда в наличии и готово к отгрузке в день заказа.</p></div>
+            </div>
+          </div>
+          <img src="img/about.svg" alt="О компании" />
+        </div>
+      `;
+    }
+
+    function renderDelivery() {
+      document.getElementById("app").innerHTML = `
+        <h1 class="section-title">Доставка и оплата</h1>
+        <div class="info-grid">
+          <div class="info-card"><h3>Курьер по городу</h3><p>Доставка за 1–2 дня. Бесплатно при заказе от 5 000 ₽.</p></div>
+          <div class="info-card"><h3>Самовывоз</h3><p>Заберите заказ в день оформления из нашего пункта выдачи без комиссии.</p></div>
+          <div class="info-card"><h3>Оплата</h3><p>Банковской картой онлайн или при получении курьеру. Работает промокод <b>AUTO10</b>.</p></div>
+        </div>
+      `;
+    }
+
+    function renderContacts() {
+      document.getElementById("app").innerHTML = `
+        <h1 class="section-title">Контакты</h1>
+        <div class="split">
+          <div class="info-card">
+            <h3>Связаться с нами</h3>
+            <p><b>Адрес:</b> ул. Автомобильная, 24<br><b>Телефон:</b> +7 (900) 123-45-67<br><b>Email:</b> support@autodrive-pro.ru<br><b>Режим работы:</b> ежедневно с 09:00 до 21:00</p>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+              <input id="fbName" placeholder="Ваше имя" />
+              <textarea id="fbMsg" rows="3" placeholder="Ваш вопрос"></textarea>
+              <button class="btn btn-accent" onclick="toast('Сообщение отправлено!')">Отправить сообщение</button>
+            </div>
+          </div>
+          <img src="img/contacts.svg" alt="Карта проезда" />
+        </div>
+      `;
+    }
+
+    function addToCart(id) {
+      const p = products.find(x => x.id === id);
+      if (!p || p.stock <= 0) return;
+      const item = cart.find(x => x.id === id);
+      if (item) {
+        if (item.qty >= p.stock) return toast("Достигнут лимит остатка");
+        item.qty++;
+      } else cart.push({ id, qty: 1 });
+      saveAll(); updateCounters(); renderCart(); toast("Добавлено в корзину");
+    }
+
+    function toggleFav(id) {
+      favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+      saveAll(); updateCounters(); route();
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cartItems");
+      let subtotal = 0;
+      if (!cart.length) box.innerHTML = `<p style="color:var(--muted);">Корзина пуста</p>`;
+      else box.innerHTML = cart.map(item => {
+        const p = products.find(x => x.id === item.id);
+        if (!p) return "";
+        subtotal += p.price * item.qty;
+        return `<div class="cart-item"><div><div style="font-weight:700;">${p.name}</div><div style="font-size:12px;color:var(--muted);">${p.price.toLocaleString("ru-RU")} ₽ × ${item.qty}</div></div><div style="display:flex;gap:6px;"><button class="btn" onclick="changeQty(${p.id},-1)">-</button><button class="btn" onclick="changeQty(${p.id},1)">+</button></div></div>`;
+      }).join("");
+      const total = promoApplied ? Math.round(subtotal * 0.9) : subtotal;
+      document.getElementById("cartTotal").textContent = `${total.toLocaleString("ru-RU")} ₽`;
+    }
+
+    window.changeQty = (id, delta) => {
+      const item = cart.find(x => x.id === id);
+      const p = products.find(x => x.id === id);
+      if (!item || !p) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+      else if (item.qty > p.stock) item.qty = p.stock;
+      saveAll(); updateCounters(); renderCart();
+    };
+
+    function openModal(html) { document.getElementById("modalBox").innerHTML = html; document.getElementById("modalBackdrop").classList.add("open"); }
+    function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+    document.getElementById("modalBackdrop").onclick = e => { if (e.target.id === "modalBackdrop") closeModal(); };
+
+    function openProductModal(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      openModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;"><h3>${p.name}</h3><button class="btn" onclick="closeModal()">✕</button></div>
+        <img src="${p.image}" style="width:100%;height:210px;object-fit:cover;border-radius:10px;" />
+        <p style="color:var(--muted);">${p.desc}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:20px;">${p.price.toLocaleString("ru-RU")} ₽</strong>
+          <span style="color:var(--muted);">В наличии: ${p.stock} шт.</span>
+        </div>
+        <button class="btn btn-accent" onclick="addToCart(${p.id});closeModal();">Добавить в корзину</button>
+      `);
+    }
+
+    document.getElementById("btnCheckout").onclick = () => {
+      if (!cart.length) return toast("Корзина пуста");
+      openModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;"><h3>Оформление заказа</h3><button class="btn" onclick="closeModal()">✕</button></div>
+        <input id="cName" placeholder="Ваше имя" />
+        <input id="cPhone" placeholder="Телефон (+7 ...)" />
+        <input id="cAddress" placeholder="Адрес доставки" />
+        <select id="cPay"><option>Картой онлайн</option><option>При получении</option></select>
+        <button class="btn btn-accent" id="submitOrderBtn">Подтвердить заказ</button>
+      `);
+      document.getElementById("submitOrderBtn").onclick = () => {
+        const customer = document.getElementById("cName").value.trim();
+        const phone = document.getElementById("cPhone").value.trim();
+        const address = document.getElementById("cAddress").value.trim();
+        if (!customer || !phone || !address) return toast("Заполните все поля");
+        const subtotal = cart.reduce((s, i) => s + (products.find(p => p.id === i.id)?.price || 0) * i.qty, 0);
+        const total = promoApplied ? Math.round(subtotal * 0.9) : subtotal;
+        cart.forEach(i => { const p = products.find(x => x.id === i.id); if (p) p.stock = Math.max(0, p.stock - i.qty); });
+        orders.unshift({ id: Date.now().toString().slice(-5), date: new Date().toLocaleString("ru-RU"), customer, phone, address, total, status: "Новый" });
+        cart = []; promoApplied = false;
+        saveAll(); updateCounters(); renderCart(); closeModal(); route(); toast("Заказ оформлен!");
+      };
+    };
+
+    function renderAdmin() {
+      const app = document.getElementById("app");
+      if (!isAdmin) {
+        app.innerHTML = `
+          <div class="modal" style="margin:40px auto;">
+            <h2>Вход в админ-панель</h2>
+            <p style="color:var(--muted);font-size:13px;">Демо-доступ: <b>admin</b> / <b>admin123</b></p>
+            <input id="admLogin" placeholder="Логин" />
+            <input id="admPass" type="password" placeholder="Пароль" />
+            <button class="btn btn-accent" id="admEnter">Войти</button>
+          </div>`;
+        document.getElementById("admEnter").onclick = () => {
+          if (document.getElementById("admLogin").value === "admin" && document.getElementById("admPass").value === "admin123") {
+            isAdmin = true; saveAll(); renderAdmin(); toast("Вход выполнен");
+          } else toast("Неверные данные");
+        };
+        return;
+      }
+      const revenue = orders.reduce((s, o) => s + o.total, 0);
+      app.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+          <h2>Админ-панель</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn ${state.adminTab==="products"?"btn-accent":""}" onclick="state.adminTab='products';renderAdmin();">Товары</button>
+            <button class="btn ${state.adminTab==="orders"?"btn-accent":""}" onclick="state.adminTab='orders';renderAdmin();">Заказы</button>
+            <button class="btn" onclick="products=[...DEFAULT_PRODUCTS];saveAll();renderAdmin();toast('Данные сброшены');">Сброс демо</button>
+            <button class="btn btn-danger" onclick="isAdmin=false;saveAll();renderAdmin();">Выйти</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>${products.length}</strong><span>Товаров</span></div>
+          <div class="stat"><strong>${orders.length}</strong><span>Заказов</span></div>
+          <div class="stat"><strong>${revenue.toLocaleString("ru-RU")} ₽</strong><span>Выручка</span></div>
+        </div>
+        ${state.adminTab === "products" ? `
+          <table><thead><tr><th>ID</th><th>Название</th><th>Категория</th><th>Цена</th><th>Остаток</th><th></th></tr></thead>
+          <tbody>${products.map(p => `<tr><td>${p.id}</td><td>${p.name}</td><td>${p.category}</td><td>${p.price} ₽</td><td>${p.stock}</td><td><button class="btn btn-danger" onclick="delProd(${p.id})">Удалить</button></td></tr>`).join("")}</tbody></table>
+        ` : `
+          <table><thead><tr><th>№</th><th>Дата</th><th>Клиент</th><th>Сумма</th><th>Статус</th></tr></thead>
+          <tbody>${orders.map(o => `<tr><td>#${o.id}</td><td>${o.date}</td><td>${o.customer} (${o.phone})</td><td>${o.total} ₽</td><td><select onchange="setOrderStatus('${o.id}',this.value)">${["Новый","В работе","Выполнен"].map(st => `<option ${o.status===st?"selected":""}>${st}</option>`).join("")}</select></td></tr>`).join("") || `<tr><td colspan="5" style="color:var(--muted);">Заказов пока нет</td></tr>`}</tbody></table>
+        `}
+      `;
+    }
+
+    window.delProd = id => { products = products.filter(p => p.id !== id); saveAll(); renderAdmin(); };
+    window.setOrderStatus = (id, status) => { const o = orders.find(x => x.id === id); if (o) { o.status = status; saveAll(); toast("Статус обновлён"); } };
+
+    function render404() {
+      document.getElementById("app").innerHTML = `
+        <section class="error-page">
+          <img src="img/error404.svg" alt="Ошибка 404" />
+          <h2>Страница не найдена</h2>
+          <p style="color:var(--muted);max-width:460px;">Похоже, такой страницы не существует или она была перемещена.</p>
+          <a class="btn btn-accent" href="#/">Вернуться на главную</a>
+        </section>`;
+    }
+
+    function route() {
+      const h = location.hash || "#/";
+      document.querySelectorAll(".nav-link").forEach(a => a.classList.toggle("active", a.dataset.route === h));
+      if (h === "#/" || h === "#") renderHome();
+      else if (h === "#/catalog") renderCatalog();
+      else if (h === "#/about") renderAbout();
+      else if (h === "#/delivery") renderDelivery();
+      else if (h === "#/contacts") renderContacts();
+      else if (h === "#/admin") renderAdmin();
+      else render404();
+    }
+
+    document.getElementById("btnOpenCart").onclick = () => { renderCart(); document.getElementById("cartBackdrop").classList.add("open"); };
+    document.getElementById("btnCloseCart").onclick = () => document.getElementById("cartBackdrop").classList.remove("open");
+    document.getElementById("cartBackdrop").onclick = e => { if (e.target.id === "cartBackdrop") e.target.classList.remove("open"); };
+    document.getElementById("btnApplyPromo").onclick = () => {
+      promoApplied = document.getElementById("promoInput").value.trim().toUpperCase() === "AUTO10";
+      document.getElementById("promoMsg").textContent = promoApplied ? "Скидка 10% применена" : "Неверный промокод";
+      renderCart();
+    };
+    document.getElementById("btnFavFilter").onclick = () => { state.onlyFav = !state.onlyFav; location.hash = "#/catalog"; renderCatalog(); };
+
+    window.addEventListener("hashchange", route);
+    updateCounters();
+    route();
+  </script>
+</body>
+</html>

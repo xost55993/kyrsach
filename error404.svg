@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280">
+  <rect width="600" height="280" rx="18" fill="#151821" stroke="#2a2f3d" stroke-width="2"/>
+  <text x="300" y="165" fill="#f97316" font-family="Segoe UI, sans-serif" font-size="130" font-weight="900" text-anchor="middle" letter-spacing="-4">404</text>
+  <text x="300" y="220" fill="#9ca3af" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700" text-anchor="middle">СТРАНИЦА НЕ НАЙДЕНА</text>
+</svg>
