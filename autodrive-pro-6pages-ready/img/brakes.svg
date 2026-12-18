@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#171b26"/><stop offset="100%" stop-color="#0f1219"/></linearGradient>
+    <linearGradient id="disc" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9ca3af"/><stop offset="50%" stop-color="#4b5563"/><stop offset="100%" stop-color="#6b7280"/></linearGradient>
+    <linearGradient id="caliper" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#c2410c"/></linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <ellipse cx="300" cy="350" rx="160" ry="20" fill="#000" opacity="0.45"/>
+  <circle cx="290" cy="200" r="135" fill="url(#disc)" stroke="#374151" stroke-width="4"/>
+  <circle cx="290" cy="200" r="55" fill="#1f2937" stroke="#9ca3af" stroke-width="3"/>
+  <circle cx="290" cy="200" r="24" fill="#0f1219"/>
+  <g fill="#111318">
+    <circle cx="290" cy="160" r="6"/><circle cx="328" cy="188" r="6"/><circle cx="314" cy="232" r="6"/><circle cx="266" cy="232" r="6"/><circle cx="252" cy="188" r="6"/>
+  </g>
+  <g fill="#1f2937" opacity="0.7">
+    <circle cx="290" cy="95" r="5"/><circle cx="315" cy="108" r="5"/><circle cx="265" cy="108" r="5"/>
+    <circle cx="290" cy="305" r="5"/><circle cx="315" cy="292" r="5"/><circle cx="265" cy="292" r="5"/>
+    <circle cx="185" cy="200" r="5"/><circle cx="198" cy="175" r="5"/><circle cx="198" cy="225" r="5"/>
+  </g>
+  <path d="M345 100 Q450 130 450 200 Q450 270 345 300 L315 255 Q380 235 380 200 Q380 165 315 145 Z" fill="url(#caliper)" stroke="#fff" stroke-opacity="0.2" stroke-width="2"/>
+  <text x="408" y="206" fill="#fff" font-family="Segoe UI, sans-serif" font-size="18" font-weight="900" text-anchor="middle" transform="rotate(-90 408 206)">BREMBO</text>
+</svg>

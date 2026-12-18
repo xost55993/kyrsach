@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#171b26"/><stop offset="100%" stop-color="#0f1219"/></linearGradient>
+    <linearGradient id="bottle" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#272d3d"/><stop offset="50%" stop-color="#3a4258"/><stop offset="100%" stop-color="#1d2230"/></linearGradient>
+    <linearGradient id="oil" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/></linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <ellipse cx="300" cy="340" rx="150" ry="22" fill="#000" opacity="0.45"/>
+  <rect x="215" y="110" width="170" height="225" rx="22" fill="url(#bottle)" stroke="#4b5563" stroke-width="2"/>
+  <rect x="260" y="72" width="52" height="38" rx="6" fill="#f97316"/>
+  <rect x="255" y="64" width="62" height="14" rx="5" fill="#ea580c"/>
+  <path d="M350 135 L368 135 Q376 135 376 145 L376 235 Q376 245 368 245 L350 245 Z" fill="#0f1219"/>
+  <rect x="235" y="160" width="110" height="130" rx="10" fill="#111318" stroke="#f97316" stroke-width="2"/>
+  <text x="290" y="205" fill="#f97316" font-family="Segoe UI, sans-serif" font-size="30" font-weight="900" text-anchor="middle">5W-40</text>
+  <text x="290" y="232" fill="#f3f4f6" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" text-anchor="middle">SYNTHETIC</text>
+  <text x="290" y="268" fill="#9ca3af" font-family="Segoe UI, sans-serif" font-size="13" text-anchor="middle">MOTOR OIL • 4L</text>
+  <path d="M435 200 C435 200 465 245 465 268 A30 30 0 1 1 405 268 C405 245 435 200 435 200 Z" fill="url(#oil)"/>
+  <ellipse cx="426" cy="260" rx="6" ry="12" fill="#fff" opacity="0.35" transform="rotate(-15 426 260)"/>
+</svg>

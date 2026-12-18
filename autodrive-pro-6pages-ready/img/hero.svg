@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e2433"/><stop offset="100%" stop-color="#0c0e12"/></linearGradient>
+    <linearGradient id="car" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="#ea580c"/></linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="620" cy="120" r="180" fill="#f97316" opacity="0.08"/>
+  <path d="M120 295 L185 215 Q235 170 330 165 L520 165 Q610 170 675 235 L710 260 L705 295 Z" fill="#1c202b" stroke="#f97316" stroke-width="4"/>
+  <path d="M210 218 L260 182 L470 182 L555 218 Z" fill="#0f1219" stroke="#374151" stroke-width="2"/>
+  <rect x="645" y="245" width="48" height="14" rx="7" fill="#fbbf24"/>
+  <rect x="132" y="248" width="38" height="12" rx="6" fill="#ef4444"/>
+  <circle cx="245" cy="298" r="46" fill="#0f1219" stroke="#9ca3af" stroke-width="8"/>
+  <circle cx="245" cy="298" r="22" fill="url(#car)"/>
+  <circle cx="575" cy="298" r="46" fill="#0f1219" stroke="#9ca3af" stroke-width="8"/>
+  <circle cx="575" cy="298" r="22" fill="url(#car)"/>
+  <line x1="60" y1="348" x2="740" y2="348" stroke="#f97316" stroke-width="3" opacity="0.6"/>
+  <text x="400" y="95" fill="#f3f4f6" font-family="Segoe UI, sans-serif" font-size="38" font-weight="900" text-anchor="middle" letter-spacing="4">AUTODRIVE PRO</text>
+</svg>
